@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EKamera - Videonovērošana un Apsardzes Sistēmas</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Pielāgotas animācijas un stili -->
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn { 
+            animation: fadeIn 0.4s ease-out forwards; 
+        }
+        
+        /* Slēptās sekcijas */
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800 flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-blue-900 p-2 rounded-lg">
+                            <i data-lucide="camera" class="h-8 w-8 text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-blue-900 tracking-tight">EK<span class="text-green-500">amera</span></h1>
+                            <p class="text-xs text-slate-500 font-medium">SIA Ekamera</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="navigateTo('home')" class="nav-link font-bold text-green-500 transition-colors relative" data-target="home">
+                        Sākums
+                        <div class="nav-indicator h-1 bg-green-500 rounded-full mt-1 animate-fadeIn w-1/2 mx-auto"></div>
+                    </button>
+                    <button onclick="navigateTo('services')" class="nav-link font-bold text-blue-900 hover:text-green-500 transition-colors relative" data-target="services">
+                        Pakalpojumi
+                        <div class="nav-indicator h-1 bg-green-500 rounded-full mt-1 animate-fadeIn w-1/2 mx-auto hidden"></div>
+                    </button>
+                    <button onclick="navigateTo('offers')" class="nav-link font-bold text-blue-900 hover:text-green-500 transition-colors relative" data-target="offers">
+                        Piedāvājumi
+                        <div class="nav-indicator h-1 bg-green-500 rounded-full mt-1 animate-fadeIn w-1/2 mx-auto hidden"></div>
+                    </button>
+                    <button onclick="navigateTo('projects')" class="nav-link font-bold text-blue-900 hover:text-green-500 transition-colors relative" data-target="projects">
+                        Projekti
+                        <div class="nav-indicator h-1 bg-green-500 rounded-full mt-1 animate-fadeIn w-1/2 mx-auto hidden"></div>
+                    </button>
+                    
+                    <button onclick="navigateTo('contact')" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-lg hover:shadow-green-500/30 flex items-center gap-2">
+                        Pieteikt vizīti <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex items-center md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-blue-900 hover:text-green-500 transition-colors" id="mobile-menu-btn">
+                        <i data-lucide="menu" class="h-8 w-8 icon-menu"></i>
+                        <i data-lucide="x" class="h-8 w-8 icon-x hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <button onclick="navigateTo('home')" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg font-bold transition-colors bg-blue-50 text-green-500" data-target="home">Sākums</button>
+                <button onclick="navigateTo('services')" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg font-bold transition-colors text-blue-900 hover:bg-slate-50" data-target="services">Pakalpojumi</button>
+                <button onclick="navigateTo('offers')" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg font-bold transition-colors text-blue-900 hover:bg-slate-50" data-target="offers">Piedāvājumi</button>
+                <button onclick="navigateTo('projects')" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg font-bold transition-colors text-blue-900 hover:bg-slate-50" data-target="projects">Projekti</button>
+                <button onclick="navigateTo('contact')" class="w-full mt-4 bg-green-500 hover:bg-green-600 text-white px-4 py-3 rounded-xl font-bold transition-colors text-center">
+                    Pieteikties tagad
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        
+        <!-- HOME SECTION -->
+        <section id="home" class="page-section active animate-fadeIn">
+            <div class="relative bg-blue-900 overflow-hidden">
+                <div class="absolute inset-0 opacity-20">
+                    <div class="absolute -top-24 -right-24 w-96 h-96 bg-green-500 rounded-full blur-3xl"></div>
+                    <div class="absolute top-1/2 -left-24 w-72 h-72 bg-blue-400 rounded-full blur-3xl"></div>
+                </div>
+                
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-20 pb-24 md:pt-32 md:pb-40 flex flex-col md:flex-row items-center">
+                    <div class="md:w-3/5 text-left mb-12 md:mb-0">
+                        <div class="inline-block bg-blue-800 border border-blue-700 text-green-400 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 flex items-center gap-2 w-fit">
+                            <i data-lucide="shield" class="w-4 h-4"></i> Sertificēts Speciālists
+                        </div>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+                            Vieda drošība jūsu <br class="hidden md:block" />
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-300">
+                                mieram un biznesam
+                            </span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-blue-100 mb-10 max-w-2xl leading-relaxed">
+                            Profesionāla videonovērošanas un apsardzes sistēmu uzstādīšana visā Latvijā. 
+                            Bezmaksas konsultācija un objekta apskate!
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="navigateTo('contact')" class="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-green-500/40 flex justify-center items-center gap-2">
+                                Pieteikt bezmaksas apskati <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                            <button onclick="navigateTo('offers')" class="bg-transparent border-2 border-blue-400 hover:bg-blue-800 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all flex justify-center items-center">
+                                Skatīt piedāvājumus
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-2/5 flex justify-center lg:justify-end">
+                        <div class="relative w-72 h-96 bg-gradient-to-br from-blue-800 to-blue-950 rounded-3xl border-4 border-blue-700 shadow-2xl p-6 flex flex-col">
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="w-12 h-4 bg-blue-600 rounded-full"></div>
+                                <div class="w-4 h-4 bg-green-500 rounded-full animate-pulse"></div>
+                            </div>
+                            <div class="flex-grow bg-blue-900 rounded-xl border border-blue-700 flex items-center justify-center relative overflow-hidden">
+                                <i data-lucide="camera" class="w-16 h-16 text-blue-700"></i>
+                                <div class="absolute inset-0 border-2 border-green-500/20 rounded-xl m-4"></div>
+                                <div class="absolute bottom-4 left-4 right-4 h-12 bg-blue-800/50 rounded-lg flex items-center px-4">
+                                    <div class="w-2 h-2 bg-red-500 rounded-full mr-2"></div>
+                                    <span class="text-white text-xs">Tiešraide: Objekts 1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-blue-900 mb-4">Kāpēc izvēlēties EKamera?</h2>
+                        <p class="text-slate-600 max-w-2xl mx-auto text-lg">
+                            SIA Ekamera ir Latvijas uzņēmums, kas sevi pierādījis kā stabilu pakalpojumu sniedzēju.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <div class="flex flex-col items-center text-center relative">
+                            <div class="w-16 h-16 bg-blue-900 text-white rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg mb-6 z-10">1</div>
+                            <h3 class="text-xl font-bold text-blue-900 mb-3">Konsultācija</h3>
+                            <p class="text-slate-600">Sniegsim bezmaksas konsultāciju un objekta apskati, lai izprastu jūsu vajadzības.</p>
+                        </div>
+                        <div class="flex flex-col items-center text-center relative">
+                            <div class="w-16 h-16 bg-blue-900 text-white rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg mb-6 z-10">2</div>
+                            <h3 class="text-xl font-bold text-blue-900 mb-3">Piedāvājums</h3>
+                            <p class="text-slate-600">Profesionāli piemeklēsim atbilstošāko un izdevīgāko risinājumu jūsu specifikai.</p>
+                        </div>
+                        <div class="flex flex-col items-center text-center relative">
+                            <div class="w-16 h-16 bg-blue-900 text-white rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg mb-6 z-10">3</div>
+                            <h3 class="text-xl font-bold text-blue-900 mb-3">Uzstādīšana</h3>
+                            <p class="text-slate-600">Kvalitatīvi un ātri uzstādīsim jūsu izvēlēto sistēmu ar rūpību pret detaļām.</p>
+                        </div>
+                        <div class="flex flex-col items-center text-center relative">
+                            <div class="w-16 h-16 bg-blue-900 text-white rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg mb-6 z-10">4</div>
+                            <h3 class="text-xl font-bold text-blue-900 mb-3">Garantija</h3>
+                            <p class="text-slate-600">Nodrošinām sistēmas garantiju, servisu un tālāku apkalpošanu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="page-section animate-fadeIn py-16 md:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-16">
+                    <h2 class="text-4xl font-extrabold text-blue-900 mb-6 border-l-4 border-green-500 pl-4">Mūsu Pakalpojumi</h2>
+                    <p class="text-xl text-slate-600 max-w-3xl">
+                        Šobrīd saviem klientiem piedāvājam pilna cikla drošības sistēmu uzstādīšanu un apkalpošanu. 
+                        No kabeļu vilkšanas līdz sistēmas palaišanai viedtālrunī. Izvēlieties sev nepieciešamo un piesakiet to tūlīt!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Service 1 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all border border-slate-100 group flex flex-col">
+                        <div class="bg-blue-900 w-20 h-20 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-green-500 transition-colors duration-300 shadow-md">
+                            <i data-lucide="camera" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-blue-900 mb-4">Video Novērošana</h3>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Sistēmu uzstādīšana, remonts un tirdzniecība. Piedāvājam gan vadu (PoE), gan bezvadu (WIFI, 4G) risinājumus mājsaimniecībām un uzņēmumiem.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">Viedās kameras ar AI</span></li>
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">Saules paneļu kameras</span></li>
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">PTZ (Grozāmās) kameras</span></li>
+                        </ul>
+                        <button onclick="openServiceModal('Video Novērošana')" class="mt-auto w-full bg-slate-50 text-blue-900 hover:bg-green-500 hover:text-white border border-slate-200 hover:border-green-500 font-bold py-3.5 rounded-xl transition-all flex justify-center items-center gap-2 group-hover:shadow-md">
+                            Pieteikt šo pakalpojumu <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all border border-slate-100 group flex flex-col">
+                        <div class="bg-blue-900 w-20 h-20 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-green-500 transition-colors duration-300 shadow-md">
+                            <i data-lucide="shield" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-blue-900 mb-4">Apsardzes Sistēmas</h3>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Teritorijas un iekštelpu signalizācijas uzstādīšana. Droša aizsardzība pret ielaušanos ar paziņojumiem tieši jūsu tālrunī.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">WIFI GSM signalizācijas</span></li>
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">Kustības un perimetra sensori</span></li>
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">Dūmu detektori</span></li>
+                        </ul>
+                        <button onclick="openServiceModal('Apsardzes Sistēmas')" class="mt-auto w-full bg-slate-50 text-blue-900 hover:bg-green-500 hover:text-white border border-slate-200 hover:border-green-500 font-bold py-3.5 rounded-xl transition-all flex justify-center items-center gap-2 group-hover:shadow-md">
+                            Pieteikt šo pakalpojumu <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all border border-slate-100 group flex flex-col">
+                        <div class="bg-blue-900 w-20 h-20 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-green-500 transition-colors duration-300 shadow-md">
+                            <i data-lucide="fingerprint" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-blue-900 mb-4">Piekļuves Kontrole</h3>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Mūsdienīgi risinājumi darbinieku un viesu plūsmas kontrolei. Viedie termināļi ērtai un drošai iekļūšanai objektā.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">Sejas un pirkstu nospiedumu atpazīšana</span></li>
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">Karšu nolasītāji</span></li>
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">Elektronisko atslēgu sistēmas</span></li>
+                        </ul>
+                        <button onclick="openServiceModal('Piekļuves Kontrole')" class="mt-auto w-full bg-slate-50 text-blue-900 hover:bg-green-500 hover:text-white border border-slate-200 hover:border-green-500 font-bold py-3.5 rounded-xl transition-all flex justify-center items-center gap-2 group-hover:shadow-md">
+                            Pieteikt šo pakalpojumu <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all border border-slate-100 group flex flex-col">
+                        <div class="bg-blue-900 w-20 h-20 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-green-500 transition-colors duration-300 shadow-md">
+                            <i data-lucide="wifi" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-blue-900 mb-4">Interneta un TV pieslēgšana</h3>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Stabila tīkla infrastruktūras izbūve un konfigurēšana. Nodrošinām, lai jūsu drošības sistēmas vienmēr būtu tiešsaistē.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">Tīkla kabeļu vilkšana</span></li>
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">Rūteru konfigurācija</span></li>
+                            <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i><span class="text-slate-700 font-medium">WIFI pārklājuma uzlabošana</span></li>
+                        </ul>
+                        <button onclick="openServiceModal('Internets un TV pieslēgšana')" class="mt-auto w-full bg-slate-50 text-blue-900 hover:bg-green-500 hover:text-white border border-slate-200 hover:border-green-500 font-bold py-3.5 rounded-xl transition-all flex justify-center items-center gap-2 group-hover:shadow-md">
+                            Pieteikt šo pakalpojumu <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OFFERS SECTION -->
+        <section id="offers" class="page-section animate-fadeIn py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-extrabold text-blue-900 mb-4">Aktuālie Piedāvājumi un Cenas</h2>
+                    <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                        Iekārtu tirdzniecība un uzstādīšana. Cenas norādītas par iekārtām (bez uzstādīšanas izmaksām, ja nav minēts citādi).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Offer 1 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="p-8 bg-slate-100 flex justify-center items-center relative border-b border-slate-200">
+                            <span class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Top Cena</span>
+                            <i data-lucide="camera" class="w-16 h-16 text-blue-900"></i>
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col">
+                            <p class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Dahua</p>
+                            <h3 class="text-2xl font-bold text-blue-900 mb-3">Dahua IP Kamera</h3>
+                            <p class="text-slate-600 mb-6 flex-grow">Lieliska izvēle budžeta klases videonovērošanai ar augstu izšķirtspēju un nakts redzamību.</p>
+                            <div class="flex items-end justify-between mt-auto">
+                                <div><p class="text-sm text-slate-500 font-medium">Cena no</p><p class="text-3xl font-extrabold text-blue-900">89 €</p></div>
+                                <button onclick="openServiceModal('Dahua IP Kamera')" class="bg-blue-900 hover:bg-green-500 text-white p-3 rounded-xl transition-colors" title="Pieteikt šo piedāvājumu"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Offer 2 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="p-8 bg-slate-100 flex justify-center items-center relative border-b border-slate-200">
+                            <span class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Bez elektrības</span>
+                            <i data-lucide="sun" class="w-16 h-16 text-green-500"></i>
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col">
+                            <p class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">EZVIZ</p>
+                            <h3 class="text-2xl font-bold text-blue-900 mb-3">EZVIZ Kamera ar Saules Paneli</h3>
+                            <p class="text-slate-600 mb-6 flex-grow">Ja īpašumā nav elektrības, šis ir ideāls risinājums! Bezvadu kamera ar autonomu barošanu un akumulatoru.</p>
+                            <div class="flex items-end justify-between mt-auto">
+                                <div><p class="text-sm text-slate-500 font-medium">Cena</p><p class="text-3xl font-extrabold text-blue-900">260 €</p></div>
+                                <button onclick="openServiceModal('EZVIZ Kamera ar Saules Paneli')" class="bg-blue-900 hover:bg-green-500 text-white p-3 rounded-xl transition-colors" title="Pieteikt šo piedāvājumu"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Offer 3 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="p-8 bg-slate-100 flex justify-center items-center relative border-b border-slate-200">
+                            <span class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Akcija</span>
+                            <i data-lucide="wifi" class="w-16 h-16 text-blue-500"></i>
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col">
+                            <p class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">IMOU</p>
+                            <h3 class="text-2xl font-bold text-blue-900 mb-3">IMOU WIFI Kamera 4MP</h3>
+                            <p class="text-slate-600 mb-6 flex-grow">Augstas izšķirtspējas 4 Megapikseļu bezvadu kamera. Viegla uzstādīšana un izcila attēla kvalitāte.</p>
+                            <div class="flex items-end justify-between mt-auto">
+                                <div><p class="text-sm text-slate-500 font-medium">Cena no</p><p class="text-3xl font-extrabold text-blue-900">Individuāli</p></div>
+                                <button onclick="openServiceModal('IMOU WIFI Kamera 4MP')" class="bg-blue-900 hover:bg-green-500 text-white p-3 rounded-xl transition-colors" title="Pieteikt šo piedāvājumu"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Offer 4 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="p-8 bg-slate-100 flex justify-center items-center relative border-b border-slate-200">
+                            <span class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Biznesam</span>
+                            <i data-lucide="fingerprint" class="w-16 h-16 text-slate-700"></i>
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col">
+                            <p class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Hikvision</p>
+                            <h3 class="text-2xl font-bold text-blue-900 mb-3">Piekļuves Termināls</h3>
+                            <p class="text-slate-600 mb-6 flex-grow">Sejas atpazīšana, pirkstu nospiedumi, karšu nolasītājs. Ideāli piemērots ofisiem un ražotnēm.</p>
+                            <div class="flex items-end justify-between mt-auto">
+                                <div><p class="text-sm text-slate-500 font-medium">Cena</p><p class="text-xl font-extrabold text-blue-900">Pēc pieprasījuma</p></div>
+                                <button onclick="openServiceModal('Piekļuves Termināls')" class="bg-blue-900 hover:bg-green-500 text-white p-3 rounded-xl transition-colors" title="Pieteikt šo piedāvājumu"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Offer 5 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="p-8 bg-slate-100 flex justify-center items-center relative border-b border-slate-200">
+                            <span class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Drošība</span>
+                            <i data-lucide="shield" class="w-16 h-16 text-red-500"></i>
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col">
+                            <p class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">WIFI / GSM</p>
+                            <h3 class="text-2xl font-bold text-blue-900 mb-3">Mājas Signalizācija</h3>
+                            <p class="text-slate-600 mb-6 flex-grow">WIFI un GSM bāzēta apsardzes sistēma mājokļa drošībai ar paziņojumiem tālrunī.</p>
+                            <div class="flex items-end justify-between mt-auto">
+                                <div><p class="text-sm text-slate-500 font-medium">Cena</p><p class="text-xl font-extrabold text-blue-900">Pēc pieprasījuma</p></div>
+                                <button onclick="openServiceModal('Mājas Signalizācija')" class="bg-blue-900 hover:bg-green-500 text-white p-3 rounded-xl transition-colors" title="Pieteikt šo piedāvājumu"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Offer 6 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="p-8 bg-slate-100 flex justify-center items-center relative border-b border-slate-200">
+                            <span class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Komplekts</span>
+                            <i data-lucide="home" class="w-16 h-16 text-blue-800"></i>
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col">
+                            <p class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Komplekts</p>
+                            <h3 class="text-2xl font-bold text-blue-900 mb-3">8 Kanālu NVR + PTZ Kameras</h3>
+                            <p class="text-slate-600 mb-6 flex-grow">Grozāmas PTZ WIFI kameras ar ieraksta iekārtu (NVR) lielāku teritoriju uzraudzībai.</p>
+                            <div class="flex items-end justify-between mt-auto">
+                                <div><p class="text-sm text-slate-500 font-medium">Cena</p><p class="text-xl font-extrabold text-blue-900">Pēc pieprasījuma</p></div>
+                                <button onclick="openServiceModal('8 Kanālu NVR + PTZ Kameras')" class="bg-blue-900 hover:bg-green-500 text-white p-3 rounded-xl transition-colors" title="Pieteikt šo piedāvājumu"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-16 bg-blue-50 border-l-4 border-blue-900 p-6 rounded-r-xl">
+                    <p class="text-blue-900 font-medium">
+                        <strong class="font-bold">Nepieciešams cits risinājums?</strong> Katrs objekts ir unikāls. Sazinieties ar mums, lai mēs piemeklētu vislabāko videonovērošanas sistēmas risinājumu tieši jūsu vajadzībām vai darba specifikai!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="page-section animate-fadeIn py-16 md:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-extrabold text-blue-900 mb-4">Mūsu Projekti un Pieredze</h2>
+                    <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                        Gadu gaitā esam palīdzējuši nodrošināt simtiem objektu visā Latvijā – no maziem dzīvokļiem līdz industriāliem saules parkiem.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Project 1 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden group hover:shadow-lg transition-all">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-blue-900/10 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                                <i data-lucide="camera" class="w-16 h-16 text-blue-900/20"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4">
+                                <span class="text-xs font-bold px-2 py-1 rounded-md bg-amber-100 text-amber-800">Industriāls</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-blue-900 mb-2">Saules Parks Rēzeknē</h3>
+                            <p class="text-slate-600">Pilna video novērošanas un apsardzes sistēmas uzstādīšana liela mēroga saules paneļu parkā.</p>
+                        </div>
+                    </div>
+                    <!-- Project 2 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden group hover:shadow-lg transition-all">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-blue-900/10 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                                <i data-lucide="camera" class="w-16 h-16 text-blue-900/20"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4">
+                                <span class="text-xs font-bold px-2 py-1 rounded-md bg-blue-100 text-blue-800">Privāts</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-blue-900 mb-2">Teritorijas Novērošana Liepājā</h3>
+                            <p class="text-slate-600">Kameru un signalizācijas uzstādīšana plašai privātīpašuma teritorijai.</p>
+                        </div>
+                    </div>
+                    <!-- Project 3 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden group hover:shadow-lg transition-all">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-blue-900/10 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                                <i data-lucide="camera" class="w-16 h-16 text-blue-900/20"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4">
+                                <span class="text-xs font-bold px-2 py-1 rounded-md bg-emerald-100 text-emerald-800">Komerciāls</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-blue-900 mb-2">Daudzdzīvokļu nams Tukumā</h3>
+                            <p class="text-slate-600">Drošības sistēmu atjaunošana un kāpņutelpu videonovērošana.</p>
+                        </div>
+                    </div>
+                    <!-- Project 4 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden group hover:shadow-lg transition-all">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-blue-900/10 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                                <i data-lucide="camera" class="w-16 h-16 text-blue-900/20"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4">
+                                <span class="text-xs font-bold px-2 py-1 rounded-md bg-purple-100 text-purple-800">Specifisks</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-blue-900 mb-2">Bezvadu risinājums lauku viensētā</h3>
+                            <p class="text-slate-600">EZVIZ saules paneļu kameru uzstādīšana objektā bez elektrības pieslēguma.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="page-section animate-fadeIn py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    
+                    <!-- Contact Info -->
+                    <div>
+                        <h2 class="text-4xl font-extrabold text-blue-900 mb-6">Kopīgais pieteikums un Jautājumi</h2>
+                        <p class="text-lg text-slate-600 mb-10">
+                            Ir jautājumi? Nepieciešama bezmaksas konsultācija vai vēlaties noskaidrot ko citu? 
+                            Aizpildiet šo kopīgo formu, un mēs ar prieku jums palīdzēsim.
+                        </p>
+
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-green-100 p-4 rounded-full">
+                                    <i data-lucide="phone" class="w-6 h-6 text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-900 text-lg">Zvaniet mums</h4>
+                                    <p class="text-slate-500 mb-1">Mēs esam gatavi atbildēt uz jūsu jautājumiem.</p>
+                                    <a href="tel:+37127701673" class="text-xl font-bold text-green-600 hover:text-green-700">27 701 673</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="bg-blue-100 p-4 rounded-full">
+                                    <i data-lucide="mail" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-900 text-lg">Rakstiet e-pastu</h4>
+                                    <p class="text-slate-500 mb-1">Sūtiet plānus, jautājumus vai pieprasījumus.</p>
+                                    <a href="mailto:endijs86@gmail.com" class="text-lg font-bold text-blue-600 hover:text-blue-800">endijs86@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="bg-slate-100 p-4 rounded-full">
+                                    <i data-lucide="map-pin" class="w-6 h-6 text-slate-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-blue-900 text-lg">Lokācija</h4>
+                                    <p class="text-slate-600">Bāzējamies <strong>Tukumā</strong>, bet pakalpojumus sniedzam <strong>visā Latvijā</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-12 p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                            <p class="text-sm text-slate-500 italic">
+                                * SIA Ekamera apstrādās jūsu datus tikai saziņas nolūkos, lai sagatavotu jums atbilstošu piedāvājumu vai atbildētu uz jautājumu.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-10 border border-slate-100 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-900 to-green-500"></div>
+                        
+                        <!-- Form Area -->
+                        <div id="form-container">
+                            <form id="contact-form" class="space-y-6">
+                                <h3 class="text-2xl font-bold text-blue-900 mb-6">Uzdot jautājumu / Pieteikties</h3>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-2">Vārds, Uzvārds *</label>
+                                        <input required type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all" placeholder="Jūsu vārds" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-2">Telefona numurs *</label>
+                                        <input required type="tel" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all" placeholder="2X XXX XXX" />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">E-pasts (neobligāti)</label>
+                                    <input type="email" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all" placeholder="jusu@epasts.lv" />
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">Tēma / Jautājums par:</label>
+                                    <select id="service-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all text-slate-700">
+                                        <option value="" disabled selected>-- Izvēlieties tēmu --</option>
+                                        <option value="Jautājums">Man ir jautājums</option>
+                                        <option value="Videonovērošana">Videonovērošanas uzstādīšana</option>
+                                        <option value="Apsardze">Apsardzes sistēma</option>
+                                        <option value="Piekļuve">Piekļuves kontrole</option>
+                                        <option value="Bezmaksas apskate">Bezmaksas objekta apskate</option>
+                                        <option value="Cits">Cits</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">Jūsu jautājums vai apraksts</label>
+                                    <textarea rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all resize-none" placeholder="Uzrakstiet savu ziņu šeit..."></textarea>
+                                </div>
+
+                                <button type="submit" id="submit-btn" class="w-full py-4 rounded-xl font-bold text-white transition-all shadow-lg text-lg bg-green-500 hover:bg-green-600 hover:shadow-green-500/40">
+                                    Sūtīt ziņu
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Success Message -->
+                        <div id="success-message" class="hidden h-full flex flex-col items-center justify-center text-center py-12 animate-fadeIn">
+                            <i data-lucide="check-circle" class="w-20 h-20 text-green-500 mb-6"></i>
+                            <h3 class="text-3xl font-bold text-blue-900 mb-4">Pieteikums nosūtīts!</h3>
+                            <p class="text-slate-600 text-lg mb-8">
+                                Paldies par jūsu interesi. Mūsu speciālists sazināsies ar jums tuvākajā laikā, lai atbildētu uz jautājumiem vai vienotos par detaļām.
+                            </p>
+                            <button onclick="resetForm()" class="bg-blue-900 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-800 transition-colors">
+                                Sūtīt vēl vienu ziņu
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-950 text-slate-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <i data-lucide="camera" class="h-8 w-8 text-green-500"></i>
+                        <h2 class="text-2xl font-bold text-white">EK<span class="text-green-500">amera</span></h2>
+                    </div>
+                    <p class="mb-6">
+                        Sertificēts videonovērošanas un drošības sistēmu speciālists.
+                        Profesionāli risinājumi jūsu mieram un drošībai.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-6">Pakalpojumi</h3>
+                    <ul class="space-y-3">
+                        <li class="hover:text-green-400 cursor-pointer transition-colors" onclick="navigateTo('services')">Videonovērošana</li>
+                        <li class="hover:text-green-400 cursor-pointer transition-colors" onclick="navigateTo('services')">Apsardzes sistēmas</li>
+                        <li class="hover:text-green-400 cursor-pointer transition-colors" onclick="navigateTo('services')">Piekļuves kontrole</li>
+                        <li class="hover:text-green-400 cursor-pointer transition-colors" onclick="navigateTo('services')">Internets un TV</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-6">Kontakti</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="map-pin" class="text-green-500 w-5 h-5 flex-shrink-0"></i>
+                            <span>Tukums, Latvija (Strādājam visā valstī)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="text-green-500 w-5 h-5 flex-shrink-0"></i>
+                            <a href="tel:+37127701673" class="hover:text-white transition-colors">27 701 673</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="text-green-500 w-5 h-5 flex-shrink-0"></i>
+                            <a href="mailto:endijs86@gmail.com" class="hover:text-white transition-colors">endijs86@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-blue-900 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; <span id="current-year"></span> SIA Ekamera. Visas tiesības aizsargātas.</p>
+                <p class="mt-2 md:mt-0">Sertificēts Drošības Sistēmu Speciālists</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pakalpojuma pieteikuma modālais logs (katram atsevišķi) -->
+    <div id="service-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-blue-950/60 backdrop-blur-sm px-4">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full relative animate-fadeIn">
+            <button onclick="closeServiceModal()" class="absolute top-5 right-5 text-slate-400 hover:text-green-500 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h3 class="text-2xl font-bold text-blue-900 mb-2" id="modal-service-title">Pieteikums</h3>
+            <p class="text-slate-600 mb-6 text-sm">Aizpildiet formu, lai pieteiktu izvēlēto pakalpojumu vai piedāvājumu.</p>
+
+            <form id="service-form" class="space-y-4">
+                <input type="hidden" id="modal-service-name" value="" />
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Vārds, Uzvārds *</label>
+                    <input required type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all" placeholder="Jūsu vārds" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Telefona numurs *</label>
+                    <input required type="tel" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all" placeholder="2X XXX XXX" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Objekta lokācija / apraksts</label>
+                    <textarea rows="3" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all resize-none" placeholder="Piemēram: Privātmāja Tukumā..."></textarea>
+                </div>
+                <button type="submit" id="modal-submit-btn" class="w-full mt-2 py-4 rounded-xl font-bold text-white transition-all shadow-lg text-lg bg-green-500 hover:bg-green-600 hover:shadow-green-500/40">
+                    Sūtīt pieteikumu
+                </button>
+            </form>
+
+            <div id="modal-success" class="hidden flex-col items-center text-center py-8">
+                <i data-lucide="check-circle" class="w-20 h-20 text-green-500 mb-6"></i>
+                <h4 class="text-3xl font-bold text-blue-900 mb-4">Paldies!</h4>
+                <p class="text-slate-600 mb-8 text-lg">Jūsu pakalpojuma pieteikums ir veiksmīgi saņemts!</p>
+                <button onclick="closeServiceModal()" class="bg-blue-900 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-800 transition-colors w-full">Aizvērt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lietotāja Saskarnes Loģika (JavaScript) -->
+    <script>
+        // Inicializējam Lucide ikonas pēc dokumenta ielādes
+        lucide.createIcons();
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Navigācijas loģika
+        function navigateTo(pageId, offerName = '') {
+            // 1. Noslēpt visas sekcijas
+            document.querySelectorAll('.page-section').forEach(function(el) {
+                el.classList.remove('active');
+            });
+
+            // 2. Parādīt mērķa sekciju
+            const targetSection = document.getElementById(pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // 3. Atjaunināt Desktop navigācijas stilus
+            document.querySelectorAll('.nav-link').forEach(function(link) {
+                const indicator = link.querySelector('.nav-indicator');
+                if (link.dataset.target === pageId) {
+                    link.classList.remove('text-blue-900');
+                    link.classList.add('text-green-500');
+                    if (indicator) indicator.classList.remove('hidden');
+                } else {
+                    link.classList.remove('text-green-500');
+                    link.classList.add('text-blue-900');
+                    if (indicator) indicator.classList.add('hidden');
+                }
+            });
+
+            // 4. Atjaunināt Mobilās navigācijas stilus
+            document.querySelectorAll('.mobile-nav-link').forEach(function(link) {
+                if (link.dataset.target === pageId) {
+                    link.classList.remove('text-blue-900', 'hover:bg-slate-50');
+                    link.classList.add('bg-blue-50', 'text-green-500');
+                } else {
+                    link.classList.remove('bg-blue-50', 'text-green-500');
+                    link.classList.add('text-blue-900', 'hover:bg-slate-50');
+                }
+            });
+
+            // 5. Aizvērt mobilo izvēlni, ja tā ir atvērta
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu();
+            }
+
+            // 6. Noritināt uz augšu
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // 7. Ja navigē uz 'contact' no konkrēta piedāvājuma - aizpildīt formu
+            if (offerName && pageId === 'contact') {
+                const selectElement = document.getElementById('service-select');
+                let optionExists = Array.from(selectElement.options).some(opt => opt.value === offerName);
+                
+                if (!optionExists) {
+                    const newOption = new Option(offerName + ' (no Piedāvājumiem)', offerName);
+                    selectElement.add(newOption);
+                }
+                selectElement.value = offerName;
+            }
+        }
+
+        // Mobilās izvēlnes funkcija
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const iconMenu = document.querySelector('.icon-menu');
+            const iconX = document.querySelector('.icon-x');
+            
+            menu.classList.toggle('hidden');
+            
+            if (menu.classList.contains('hidden')) {
+                iconMenu.classList.remove('hidden');
+                iconX.classList.add('hidden');
+            } else {
+                iconMenu.classList.add('hidden');
+                iconX.classList.remove('hidden');
+            }
+        }
+
+        // Galvenās kopīgās formas iesniegšanas simulācija
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Sūta...';
+            btn.classList.remove('bg-green-500', 'hover:bg-green-600');
+            btn.classList.add('bg-slate-400', 'cursor-not-allowed');
+            
+            // Simulējam servera aizkavi (1.5 sekundes)
+            setTimeout(function() {
+                document.getElementById('form-container').classList.add('hidden');
+                document.getElementById('success-message').classList.remove('hidden');
+            }, 1500);
+        });
+
+        // Galvenās formas atiestatīšana
+        function resetForm() {
+            document.getElementById('contact-form').reset();
+            document.getElementById('form-container').classList.remove('hidden');
+            document.getElementById('success-message').classList.add('hidden');
+            
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = false;
+            btn.textContent = 'Sūtīt ziņu';
+            btn.classList.remove('bg-slate-400', 'cursor-not-allowed');
+            btn.classList.add('bg-green-500', 'hover:bg-green-600');
+        }
+
+        // ============================================
+        // MODĀLĀ LOGA LOĢIKA (Atsevišķie pakalpojumi)
+        // ============================================
+
+        function openServiceModal(serviceName) {
+            const modal = document.getElementById('service-modal');
+            const title = document.getElementById('modal-service-title');
+            const input = document.getElementById('modal-service-name');
+            
+            title.textContent = 'Pieteikt: ' + serviceName;
+            input.value = serviceName;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeServiceModal() {
+            const modal = document.getElementById('service-modal');
+            modal.classList.add('hidden');
+            
+            // Atiestatam modālo formu
+            document.getElementById('service-form').reset();
+            document.getElementById('service-form').classList.remove('hidden');
+            document.getElementById('modal-success').classList.add('hidden');
+            document.getElementById('modal-success').classList.remove('flex');
+            
+            const btn = document.getElementById('modal-submit-btn');
+            btn.disabled = false;
+            btn.textContent = 'Sūtīt pieteikumu';
+            btn.classList.remove('bg-slate-400', 'cursor-not-allowed');
+            btn.classList.add('bg-green-500', 'hover:bg-green-600');
+        }
+
+        // Modālās formas iesniegšana
+        document.getElementById('service-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('modal-submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Sūta...';
+            btn.classList.remove('bg-green-500', 'hover:bg-green-600');
+            btn.classList.add('bg-slate-400', 'cursor-not-allowed');
+            
+            // Simulējam aizkavi
+            setTimeout(function() {
+                document.getElementById('service-form').classList.add('hidden');
+                const successMsg = document.getElementById('modal-success');
+                successMsg.classList.remove('hidden');
+                successMsg.classList.add('flex');
+            }, 1500);
+        });
+
+    </script>
+</body>
+</html>
